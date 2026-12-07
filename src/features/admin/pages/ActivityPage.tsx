@@ -34,7 +34,6 @@ export function ActivityPage() {
       <div className="ad-page-head">
         <div>
           <h1 className="ad-title">Activity log</h1>
-          <p className="ad-sub">Who changed, moved, approved or cancelled bookings, newest first</p>
         </div>
       </div>
 
