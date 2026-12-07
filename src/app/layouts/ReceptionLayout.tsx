@@ -30,6 +30,7 @@ export function AppLayout() {
 
   const [accountOpen, setAccountOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [search, setSearch] = useState("");
   const theme = "dark" as const;
   useEffect(() => { document.documentElement.setAttribute("data-theme", theme); localStorage.setItem("porta-theme", theme); }, [theme]);
@@ -88,6 +89,13 @@ export function AppLayout() {
         .rl-sheet { position:relative; width:100%; background:var(--sidebar); border-top:1px solid var(--border); border-radius:16px 16px 0 0; padding:16px 16px calc(16px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; }
         .rl-sheet .rl-ghost { min-height:44px; text-align:left; font-size:.9rem; color:var(--text); }
         .rl-sheet .rl-out { color:var(--danger); }
+        .rl-mobile-menu { display:none; align-items:center; justify-content:center; width:34px; height:34px; flex-shrink:0; border:1px solid var(--border); border-radius:8px; background:none; color:var(--muted); cursor:pointer; }
+        .rl-drawer-wrap { position:fixed; inset:0; z-index:210; display:flex; }
+        .rl-drawer-shade { position:absolute; inset:0; border:0; background:rgba(0,0,0,.55); }
+        .rl-drawer { position:relative; display:flex; flex-direction:column; width:min(300px,86vw); height:100dvh; overflow-y:auto; background:var(--sidebar); border-right:1px solid var(--border); box-shadow:0 12px 32px rgba(0,0,0,.3); }
+        .rl-drawer-head { display:flex; align-items:center; gap:10px; padding:18px; border-bottom:1px solid var(--border); }
+        .rl-drawer-close { margin-left:auto; width:36px; height:36px; border:1px solid var(--border); border-radius:8px; background:none; color:var(--text); font-size:20px; cursor:pointer; }
+        .rl-drawer-nav { display:flex; flex-direction:column; gap:2px; padding:12px 10px; }
         @media (max-width: 768px) {
           .rl-sheet-wrap { display:flex; }
           .rl { display:block; height:auto; min-height:100dvh; overflow:visible; }
@@ -95,7 +103,9 @@ export function AppLayout() {
           .rl-main { overflow:visible; min-height:100dvh; padding-bottom:calc(68px + env(safe-area-inset-bottom)); }
           .rl-content { padding:18px 14px; }
           .rl-mtop { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--sidebar); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-          .rl-mtop .rl-search { max-width:none; }
+          .rl-mobile-menu { display:inline-flex; }
+          .rl-mtop form { flex:1; min-width:0; }
+          .rl-mtop .rl-search { max-width:none; min-width:0; }
           .rl-bottom { display:grid; grid-template-columns:repeat(5,1fr); position:fixed; left:0; right:0; bottom:0; z-index:30; background:var(--sidebar); border-top:1px solid var(--border); padding-bottom:env(safe-area-inset-bottom); }
           .rl-tab { position:relative; display:flex; align-items:center; justify-content:center; min-height:56px; padding:0 2px; text-decoration:none; font-size:.72rem; font-weight:600; color:var(--muted); text-align:center; }
           .rl-tab.active { color:var(--accent); }
@@ -145,12 +155,53 @@ export function AppLayout() {
         </header>
 
         <div className="rl-mtop">
+          <button
+            className="rl-mobile-menu"
+            onClick={() => setNavOpen(true)}
+            aria-label="Open reception navigation"
+            aria-expanded={navOpen}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
           <img src="/Porta.png" alt="Porta" style={{ height: 22, width: "auto" }} />
           <form onSubmit={handleSearch} style={{ flex: 1 }}>
             <input className="rl-search" type="search" placeholder="Search visitors" aria-label="Search visitors" value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: "100%" }} />
           </form>
           <button className="rl-avatar" style={{ cursor: "pointer", font: "inherit", fontWeight: 700 }} onClick={() => setSheetOpen(true)} aria-label="Account">{avatarInitial}</button>
         </div>
+
+        {navOpen && (
+          <div className="rl-drawer-wrap">
+            <button className="rl-drawer-shade" onClick={() => setNavOpen(false)} aria-label="Close reception navigation" />
+            <aside className="rl-drawer" role="dialog" aria-modal="true" aria-label="Reception navigation">
+              <div className="rl-drawer-head">
+                <img src="/Porta.png" alt="Porta" style={{ height: 26, width: "auto" }} />
+                <span className="rl-pill">Reception</span>
+                <button className="rl-drawer-close" onClick={() => setNavOpen(false)} aria-label="Close navigation">×</button>
+              </div>
+              <nav className="rl-drawer-nav" aria-label="Reception">
+                {NAV.map((n) => {
+                  const c = badgeFor(n.badge);
+                  return (
+                    <NavLink
+                      key={n.to}
+                      to={n.to}
+                      className={({ isActive }) => `rl-link${isActive ? " active" : ""}`}
+                      onClick={() => setNavOpen(false)}
+                    >
+                      {n.label}
+                      {c > 0 && <span className={`rl-badge${n.badge === "pending" ? " rl-badge--amber" : ""}`}>{c}</span>}
+                    </NavLink>
+                  );
+                })}
+              </nav>
+            </aside>
+          </div>
+        )}
 
         <div className="rl-content"><Outlet /></div>
         <div className="rl-foot-note">© {new Date().getFullYear()} Porta · Powered by Lider Technologies LTD</div>

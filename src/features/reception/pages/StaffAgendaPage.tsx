@@ -357,6 +357,7 @@ export function StaffAgendaPage() {
         .sa-submit:disabled { opacity:0.5; cursor:not-allowed; }
         .sa-empty { padding:40px 20px; text-align:center; color:var(--muted,#8b949e); font-size:0.9rem; }
         @media (max-width: 900px) { .sa { grid-template-columns:1fr; } .sa-staff-list { max-height:220px; } }
+        @media (max-width: 600px) { .sa-grid { grid-template-columns:1fr; } .sa-full { grid-column:1; } }
       `}</style>
 
       <h1 className="sa-title">Book a visit</h1>

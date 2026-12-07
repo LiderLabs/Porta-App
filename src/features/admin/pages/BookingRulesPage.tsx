@@ -72,14 +72,14 @@ export function BookingRulesPage() {
 
   const css = `
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
-    .br-root { font-family:'DM Sans',sans-serif; padding:24px 32px 40px; background:${t.bg}; min-height:calc(100vh - 52px); color:${t.text}; transition:background 0.2s,color 0.2s; }
+    .br-root { font-family:'DM Sans',sans-serif; width:100%; min-width:0; padding:24px 32px 40px; background:${t.bg}; min-height:calc(100vh - 52px); color:${t.text}; transition:background 0.2s,color 0.2s; }
     .br-hdr { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
     .br-title { font-size:1.6rem; font-weight:700; letter-spacing:-0.02em; margin-bottom:3px; color:${t.text}; }
     .br-sub { font-size:0.875rem; color:${t.muted}; }
     .br-btn { background:${t.accent}; color:#fff; border:none; border-radius:8px; padding:10px 20px; font-size:0.875rem; font-weight:600; cursor:pointer; font-family:inherit; transition:filter 0.15s; display:flex; align-items:center; gap:6px; }
     .br-btn:hover:not(:disabled) { filter:brightness(1.1); }
     .br-btn:disabled { opacity:0.5; cursor:not-allowed; }
-    .br-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+    .br-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:16px; }
     .br-card { background:${t.card}; border:1px solid ${t.border}; border-radius:12px; padding:20px; }
     .br-card--full { grid-column:1/-1; }
     .br-card-title { font-size:0.875rem; font-weight:700; color:${t.text}; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.04em; }
@@ -98,6 +98,18 @@ export function BookingRulesPage() {
     .br-text-input::placeholder { color:${t.muted}; }
     .br-sec-btn { background:${t.faint}; border:1px solid ${t.border}; border-radius:8px; padding:9px 18px; font-size:0.875rem; font-weight:600; color:${t.text}; cursor:pointer; font-family:inherit; }
     .br-sec-btn:hover { background:${t.hov}; }
+    @media (max-width:600px) {
+      .br-root { padding:18px 14px 28px; }
+      .br-hdr { margin-bottom:20px; }
+      .br-btn { width:100%; justify-content:center; }
+      .br-row { gap:10px; }
+      .br-row > div:first-child { min-width:0; }
+      .br-row-label, .br-row-sub { overflow-wrap:anywhere; }
+      .br-num-input { flex-shrink:0; }
+      .br-purpose-chip { max-width:100%; overflow-wrap:anywhere; }
+      .br-add-row { flex-wrap:wrap; }
+      .br-add-row .br-sec-btn { width:100%; }
+    }
   `;
 
   return (

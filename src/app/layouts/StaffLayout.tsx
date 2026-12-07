@@ -199,7 +199,7 @@ export function AppLayout() {
 
         /* -- Main � NO top header bar -- */
         .app-main { flex: 1; overflow-y: auto; min-width: 0; background: var(--bg); display: flex; flex-direction: column; }
-        .app-content { flex: 1; display: flex; flex-direction: column; min-height: 0; } }
+        .app-content { flex: 1; display: flex; flex-direction: column; min-height: 0; min-width: 0; width: 100%; }
         .staff-footer-bar { padding: 20px 24px; font-size: 11px; color: var(--accent, #3fb950); text-align: center; background: transparent; letter-spacing: 0.04em; font-weight: 500; width: 100%; display: block; }
         .staff-topbar { display:flex; justify-content:flex-end; align-items:center; padding:12px 24px 0; background:var(--bg); }
         .staff-topbar-toggle { background:none; border:1px solid var(--border); border-radius:8px; padding:7px; cursor:pointer; color:var(--muted); display:flex; align-items:center; }

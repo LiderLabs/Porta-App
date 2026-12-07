@@ -38,22 +38,24 @@ export function SecurityPage() {
         {(!blacklist||blacklist.length===0) ? (
           <div className="ad-empty">No entries on the blacklist.</div>
         ) : (
-          <table className="ad-table">
-            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Reason</th><th>Added by</th><th>Date</th><th></th></tr></thead>
-            <tbody>
-              {blacklist.map((b:any)=>(
-                <tr key={b._id}>
-                  <td style={{fontWeight:600}}>{b.fullName||"�"}</td>
-                  <td style={{color:"#57606a",fontSize:"13px"}}>{b.email||"�"}</td>
-                  <td style={{color:"#57606a",fontSize:"13px"}}>{b.phone||"�"}</td>
-                  <td style={{color:"#57606a",fontSize:"13px"}}>{b.reason}</td>
-                  <td style={{color:"#57606a",fontSize:"12px"}}>{b.addedByName}</td>
-                  <td style={{color:"#57606a",fontSize:"12px"}}>{new Date(b.createdAt).toLocaleDateString()}</td>
-                  <td><button className="ad-ghost-btn" style={{color:"#cf222e"}} onClick={()=>removeEntry({blacklistId:b._id})}>Remove</button></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div style={{ overflowX: "auto" }}>
+            <table className="ad-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Reason</th><th>Added by</th><th>Date</th><th></th></tr></thead>
+              <tbody>
+                {blacklist.map((b:any)=>(
+                  <tr key={b._id}>
+                    <td style={{fontWeight:600}}>{b.fullName||"�"}</td>
+                    <td style={{color:"#57606a",fontSize:"13px"}}>{b.email||"�"}</td>
+                    <td style={{color:"#57606a",fontSize:"13px"}}>{b.phone||"�"}</td>
+                    <td style={{color:"#57606a",fontSize:"13px"}}>{b.reason}</td>
+                    <td style={{color:"#57606a",fontSize:"12px"}}>{b.addedByName}</td>
+                    <td style={{color:"#57606a",fontSize:"12px"}}>{new Date(b.createdAt).toLocaleDateString()}</td>
+                    <td><button className="ad-ghost-btn" style={{color:"#cf222e"}} onClick={()=>removeEntry({blacklistId:b._id})}>Remove</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 
