@@ -2,7 +2,7 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { useUser, useClerk } from "@clerk/clerk-react";
-import { LayoutDashboard, Users, Building2, CalendarCog, ClipboardList, ShieldAlert, DoorOpen, MessageSquare, History } from "lucide-react";
+import { LayoutDashboard, Users, Building2, CalendarCog, ClipboardList, ShieldAlert, DoorOpen, MessageSquare, History, ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { useState, useEffect, createContext, useContext } from "react";
 import { OrgBrand } from "../../features/shared/OrgBrand";
 
@@ -26,6 +26,7 @@ export function AdminLayout() {
   const { signOut } = useClerk();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [popOpen, setPopOpen] = useState(false);
   const orgSettings = useQuery(api.orgSettings.get);
   const myOrg = useQuery(api.orgSettings.getMyOrg);
@@ -43,7 +44,12 @@ export function AdminLayout() {
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:${t.bg};color:${t.text};transition:background .2s,color .2s}
         .adl-wrap{display:flex;min-height:100vh}
-        .adl-sidebar{width:220px;min-width:220px;background:${t.sidebar};border-right:1px solid ${t.border};display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:10}
+        .adl-sidebar{width:220px;min-width:220px;background:${t.sidebar};border-right:1px solid ${t.border};display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:10;transition:width .18s,min-width .18s}
+        .adl-sidebar--collapsed{width:68px;min-width:68px}
+        .adl-sidebar--collapsed .adl-brand{justify-content:center;padding-left:8px;padding-right:8px}
+        .adl-sidebar--collapsed .adl-brand-pill,.adl-sidebar--collapsed .adl-nav-lbl,.adl-sidebar--collapsed .adl-unread{display:none}
+        .adl-sidebar--collapsed .adl-nav-item{justify-content:center;padding-left:8px;padding-right:8px}
+        .adl-sidebar--collapsed .adl-footer > div > button > div:not(.adl-av),.adl-sidebar--collapsed .adl-footer > div > button > span{display:none}
         .adl-brand{display:flex;align-items:center;gap:10px;padding:18px 16px 14px;border-bottom:1px solid ${t.border}}
         .adl-brand-mark{width:36px;height:36px;border-radius:9px;background:${t.accent};color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
         .adl-brand-name{font-size:15px;font-weight:700;color:${t.text};line-height:1.2}
@@ -63,15 +69,17 @@ export function AdminLayout() {
         .adl-signout:hover{background:rgba(239,68,68,.08);color:#ef4444;border-color:rgba(239,68,68,.3)}
         .adl-main{flex:1;overflow-y:auto;min-width:0;background:${t.bg}}
         .adl-footer-bar{padding:20px 24px;font-size:11px;color:${t.accent};text-align:center;background:transparent;letter-spacing:0.04em;font-weight:500;width:100%;display:block;}
-        .adl-topbar{display:flex;justify-content:flex-end;padding:14px 32px 0;background:${t.bg}}
-        .adl-toggle{background:none;border:1px solid ${t.border};border-radius:8px;padding:7px;cursor:pointer;color:${t.textMuted};display:flex;align-items:center;};border:1px solid ${t.border};border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.78rem;font-weight:600;color:${t.textMuted};font-family:inherit}
-        .adl-toggle:hover{color:${t.text};background:${t.surfaceHov};};background:${t.surfaceHov}}
-        @media(max-width:768px){.adl-wrap{display:block}.adl-sidebar{display:none}.adl-hamburger{display:flex!important}.adl-topbar{padding:10px 16px 0;justify-content:space-between;align-items:center}.adl-main{width:100%;max-width:100%;display:block}.ad-page{padding:16px 12px;max-width:100%;box-sizing:border-box}.ad-stat-grid{grid-template-columns:repeat(2,1fr)}.ad-modal{max-width:100%;margin:0 12px}}
+        .adl-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 32px 0;background:${t.bg}}
+        .adl-topbar-actions{display:flex;align-items:center;gap:8px}
+        .adl-sidebar-toggle,.adl-hamburger{background:none;border:1px solid ${t.border};border-radius:8px;padding:7px;cursor:pointer;color:${t.textMuted};align-items:center;justify-content:center}
+        .adl-sidebar-toggle{display:flex}
+        .adl-sidebar-toggle:hover,.adl-hamburger:hover{color:${t.text};background:${t.surfaceHov}}
+        @media(max-width:768px){.adl-wrap{display:block}.adl-sidebar{display:none}.adl-sidebar-toggle{display:none!important}.adl-hamburger{display:flex!important}.adl-topbar{padding:10px 16px;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}.adl-main{width:100%;max-width:100%;display:block}.ad-page{padding:16px 12px;max-width:100%;box-sizing:border-box}.ad-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-card{padding:16px}.ad-table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}.ad-overlay{padding:12px}.ad-modal{max-width:100%;margin:0;max-height:calc(100dvh - 24px)}.ad-modal-head,.ad-modal-body,.ad-modal-foot{padding-left:16px;padding-right:16px}.ad-modal-foot{flex-wrap:wrap}}
         .adl-drawer{position:fixed;inset:0;z-index:200;display:flex}
         .adl-drawer-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.55)}
         .adl-drawer-panel{position:relative;width:260px;background:${t.sidebar};border-right:1px solid ${t.border};display:flex;flex-direction:column;height:100vh;overflow-y:auto;animation:slideIn .2s ease}
         @keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-        .adl-hamburger{display:none;align-items:center;justify-content:center;background:none;border:1px solid ${t.border};border-radius:8px;padding:7px;cursor:pointer;color:${t.textMuted}}
+        .adl-hamburger{display:none}
 
         /* ── Shared admin page styles ── */
         .ad-page{padding:32px;max-width:1100px;width:100%;box-sizing:border-box}
@@ -121,19 +129,58 @@ export function AdminLayout() {
         {menuOpen && (
           <div className="adl-drawer">
             <div className="adl-drawer-overlay" onClick={() => setMenuOpen(false)} />
-            <div className="adl-drawer-panel">
-              <div className="adl-brand" style={{display:"flex",alignItems:"center",width:"100%"}}>{myOrg?.logoUrl ? <img src={myOrg.logoUrl} alt={orgName} style={{height:"26px",width:"auto",borderRadius:"6px"}} /> : <img src="/Porta.png" alt="Porta" style={{height:"26px",width:"auto",borderRadius:"6px"}} />}<span className="adl-brand-pill">Admin</span><button onClick={() => setMenuOpen(false)} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--muted)",fontSize:"18px",lineHeight:1,padding:"0 4px"}}>&#x2715;</button></div>
-              <nav className="adl-nav">{NAV.map(({ to, label, Icon }) => (<NavLink key={to} to={to} onClick={() => setMenuOpen(false)} className={({ isActive }) => "adl-nav-item" + (isActive ? " adl-nav-item--on" : "")}><Icon size={17} strokeWidth={2} /><span className="adl-nav-lbl">{label}</span>{to==="/admin/messages"&&unreadCount>0&&<span style={{marginLeft:"auto",background:"#f85149",color:"#fff",fontSize:"0.65rem",fontWeight:700,padding:"1px 6px",borderRadius:20,minWidth:18,textAlign:"center"}}>{unreadCount}</span>}</NavLink>))}</nav>
+            <div className="adl-drawer-panel" role="dialog" aria-modal="true" aria-label="Admin navigation">
+              <div className="adl-brand" style={{display:"flex",alignItems:"center",width:"100%"}}>{myOrg?.logoUrl ? <img src={myOrg.logoUrl} alt={orgName} style={{height:"26px",width:"auto",borderRadius:"6px"}} /> : <img src="/Porta.png" alt="Porta" style={{height:"26px",width:"auto",borderRadius:"6px"}} />}<span className="adl-brand-pill">Admin</span><button aria-label="Close navigation" onClick={() => setMenuOpen(false)} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--muted)",fontSize:"18px",lineHeight:1,padding:"0 4px"}}>&#x2715;</button></div>
+              <nav className="adl-nav">
+                {NAV.map(({ to, label, Icon }) => (
+                  <NavLink key={to} to={to} onClick={() => setMenuOpen(false)} aria-label={label} className={({ isActive }) => "adl-nav-item" + (isActive ? " adl-nav-item--on" : "")}>
+                    <Icon size={17} strokeWidth={2} />
+                    <span className="adl-nav-lbl">{label}</span>
+                    {to === "/admin/messages" && unreadCount > 0 && <span className="adl-unread" style={{marginLeft:"auto",background:"#f85149",color:"#fff",fontSize:"0.65rem",fontWeight:700,padding:"1px 6px",borderRadius:20,minWidth:18,textAlign:"center"}}>{unreadCount}</span>}
+                  </NavLink>
+                ))}
+              </nav>
               <div className="adl-footer"><div style={{position:"relative"}}><button onClick={()=>setPopOpen(p=>!p)} style={{display:"flex",alignItems:"center",gap:"9px",background:"none",border:"none",cursor:"pointer",padding:"4px",borderRadius:"8px",width:"100%",transition:"background .12s"}} onMouseEnter={e=>e.currentTarget.style.background="var(--hov)"} onMouseLeave={e=>e.currentTarget.style.background="none"}><div className="adl-av">{user?.firstName?.[0]?.toUpperCase()??"A"}</div><div style={{textAlign:"left"}}><div style={{fontSize:".8rem",fontWeight:600,color:"var(--text)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"120px"}}>{user?.firstName} {user?.lastName}</div><div style={{fontSize:".7rem",color:"var(--muted,#8b949e)"}}>Admin</div></div><span style={{marginLeft:"auto",fontSize:"18px",color:"var(--muted)",letterSpacing:"2px",lineHeight:1,flexShrink:0,opacity:0.6}}>&#8943;</span></button>{popOpen&&(<div style={{position:"absolute",bottom:"48px",left:0,right:0,background:"var(--surface)",border:"1px solid var(--border)",borderRadius:"10px",padding:"6px",zIndex:50,boxShadow:"0 8px 24px rgba(0,0,0,0.25)"}}><button onClick={()=>{setPopOpen(false);navigate("/admin/profile");}} onMouseEnter={e=>e.currentTarget.style.background="var(--hov)"} onMouseLeave={e=>e.currentTarget.style.background="none"} style={{display:"block",width:"100%",padding:"8px 12px",background:"none",border:"none",borderRadius:"7px",fontSize:".82rem",fontWeight:600,color:"var(--text)",cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>Profile</button><button onClick={()=>{signOut();navigate("/");}} onMouseEnter={e=>e.currentTarget.style.background="rgba(239,68,68,0.08)"} onMouseLeave={e=>e.currentTarget.style.background="none"} style={{display:"block",width:"100%",padding:"8px 12px",background:"none",border:"none",borderRadius:"7px",fontSize:".82rem",fontWeight:600,color:"#ef4444",cursor:"pointer",textAlign:"left",fontFamily:"inherit",transition:"background .12s"}}>Sign out</button></div>)}</div></div>
             </div>
           </div>
         )}
-        <aside className="adl-sidebar">
+        <aside className={`adl-sidebar${sidebarCollapsed ? " adl-sidebar--collapsed" : ""}`}>
           <div className="adl-brand">{myOrg?.logoUrl ? <img src={myOrg.logoUrl} alt={orgName} style={{height:"26px",width:"auto",borderRadius:"6px"}} /> : <img src="/Porta.png" alt="Porta" style={{height:"26px",width:"auto",borderRadius:"6px"}} />}<span className="adl-brand-pill">Admin</span></div>
-          <nav className="adl-nav">{NAV.map(({ to, label, Icon }) => (<NavLink key={to} to={to} className={({ isActive }) => "adl-nav-item" + (isActive ? " adl-nav-item--on" : "")}><Icon size={17} strokeWidth={2} /><span className="adl-nav-lbl">{label}</span>{to==="/admin/messages"&&unreadCount>0&&<span style={{marginLeft:"auto",background:"#f85149",color:"#fff",fontSize:"0.65rem",fontWeight:700,padding:"1px 6px",borderRadius:20,minWidth:18,textAlign:"center"}}>{unreadCount}</span>}</NavLink>))}</nav>
+          <nav className="adl-nav">
+            {NAV.map(({ to, label, Icon }) => (
+              <NavLink key={to} to={to} title={sidebarCollapsed ? label : undefined} aria-label={label} className={({ isActive }) => "adl-nav-item" + (isActive ? " adl-nav-item--on" : "")}>
+                <Icon size={17} strokeWidth={2} />
+                <span className="adl-nav-lbl">{label}</span>
+                {to === "/admin/messages" && unreadCount > 0 && <span className="adl-unread" style={{marginLeft:"auto",background:"#f85149",color:"#fff",fontSize:"0.65rem",fontWeight:700,padding:"1px 6px",borderRadius:20,minWidth:18,textAlign:"center"}}>{unreadCount}</span>}
+              </NavLink>
+            ))}
+          </nav>
           <div className="adl-footer"><div style={{position:"relative"}}><button onClick={()=>setPopOpen(p=>!p)} style={{display:"flex",alignItems:"center",gap:"9px",background:"none",border:"none",cursor:"pointer",padding:"4px",borderRadius:"8px",width:"100%",transition:"background .12s"}} onMouseEnter={e=>e.currentTarget.style.background="var(--hov)"} onMouseLeave={e=>e.currentTarget.style.background="none"}><div className="adl-av">{user?.firstName?.[0]?.toUpperCase()??"A"}</div><div style={{textAlign:"left"}}><div style={{fontSize:".8rem",fontWeight:600,color:"var(--text)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"120px"}}>{user?.firstName} {user?.lastName}</div><div style={{fontSize:".7rem",color:"var(--muted,#8b949e)"}}>Admin</div></div><span style={{marginLeft:"auto",fontSize:"18px",color:"var(--muted)",letterSpacing:"2px",lineHeight:1,flexShrink:0,opacity:0.6}}>&#8943;</span></button>{popOpen&&(<div style={{position:"absolute",bottom:"48px",left:0,right:0,background:"var(--surface)",border:"1px solid var(--border)",borderRadius:"10px",padding:"6px",zIndex:50,boxShadow:"0 8px 24px rgba(0,0,0,0.25)"}}><button onClick={()=>{setPopOpen(false);navigate("/admin/profile");}} onMouseEnter={e=>e.currentTarget.style.background="var(--hov)"} onMouseLeave={e=>e.currentTarget.style.background="none"} style={{display:"block",width:"100%",padding:"8px 12px",background:"none",border:"none",borderRadius:"7px",fontSize:".82rem",fontWeight:600,color:"var(--text)",cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>Profile</button><button onClick={()=>{signOut();navigate("/");}} onMouseEnter={e=>e.currentTarget.style.background="rgba(239,68,68,0.08)"} onMouseLeave={e=>e.currentTarget.style.background="none"} style={{display:"block",width:"100%",padding:"8px 12px",background:"none",border:"none",borderRadius:"7px",fontSize:".82rem",fontWeight:600,color:"#ef4444",cursor:"pointer",textAlign:"left",fontFamily:"inherit",transition:"background .12s"}}>Sign out</button></div>)}</div></div>
         </aside>
-        <main className="adl-main"><div className="adl-topbar"><button className="adl-hamburger" onClick={() => setMenuOpen(true)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div style={{display:"flex",alignItems:"center",gap:10,flex:1,justifyContent:"flex-end"}}><OrgBrand logoUrl={myOrg?.logoUrl} name={orgName} /></div></div><Outlet context={{ dark }} /></main>
+        <main className="adl-main">
+          <div className="adl-topbar">
+            <div className="adl-topbar-actions">
+              <button
+                className="adl-sidebar-toggle"
+                aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                aria-expanded={!sidebarCollapsed}
+                onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+              >
+                {sidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+              </button>
+              <button
+                className="adl-hamburger"
+                aria-label="Open navigation"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(true)}
+              >
+                <Menu size={19} />
+              </button>
+            </div>
+            <OrgBrand logoUrl={myOrg?.logoUrl} name={orgName} />
+          </div>
+          <Outlet context={{ dark }} />
+        </main>
       </div>
     </ThemeContext.Provider>
   );

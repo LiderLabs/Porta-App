@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
 import { useUser } from "@clerk/clerk-react";
 import { useNavigate } from "react-router-dom";
@@ -15,16 +15,31 @@ export function DashboardPage() {
   const { user }  = useUser();
   const navigate  = useNavigate();
   const { dark }  = useTheme();
+  const [now, setNow] = useState(Date.now);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const staff     = useQuery(api.staff.list);
   const depts     = useQuery(api.departments.list);
   const invites   = useQuery(api.invites.list);
-  const visitors  = useQuery(api.visitors.getTodayStats);
-  const scheduled = useQuery(api.visitors.getTodayScheduled);
+  const todayStart = new Date(now);
+  todayStart.setHours(0, 0, 0, 0);
+  const nextDayStart = new Date(todayStart);
+  nextDayStart.setDate(nextDayStart.getDate() + 1);
+  const previousDayStart = new Date(todayStart);
+  previousDayStart.setDate(previousDayStart.getDate() - 1);
+  const visitors  = useQuery(api.visitors.getTodayStats, {
+    dayStart: todayStart.getTime(),
+    nextDayStart: nextDayStart.getTime(),
+    previousDayStart: previousDayStart.getTime(),
+  });
   const rules     = useQuery(api.bookingRules.get);
   const blacklist = useQuery(api.blacklist.list);
 
-  const pendingInvites = invites?.filter((i: any) => i.status === "pending").length ?? 0;
+  const pendingInvites = invites?.filter((i: any) => i.status === "pending" && i.expiresAt > now).length ?? 0;
   const org       = useQuery(api.orgSettings.getMyOrg);
 
   const [copied, setCopied] = useState(false);
@@ -60,13 +75,13 @@ export function DashboardPage() {
     { label: "Pending invites", value: pendingInvites,                                    color: "#f59e0b", bg: dark ? "rgba(245,158,11,0.12)"  : "#fffbeb", Icon: MailOpen },
     { label: "Visitors today",  value: visitors?.totalToday ?? "—",                       color: "#a78bfa", bg: dark ? "rgba(167,139,250,0.12)" : "#faf5ff", Icon: UserCheck },
     { label: "Currently in",    value: visitors?.currentlyIn ?? "—",                      color: "#3fb950", bg: dark ? "rgba(63,185,80,0.12)"   : "#f0fdf4", Icon: LogIn },
-    { label: "Scheduled today", value: scheduled?.length ?? "—",                          color: "#fb923c", bg: dark ? "rgba(251,146,60,0.12)"  : "#fff7ed", Icon: CalendarClock },
+    { label: "Scheduled today", value: visitors?.scheduledToday ?? "—",                   color: "#fb923c", bg: dark ? "rgba(251,146,60,0.12)"  : "#fff7ed", Icon: CalendarClock },
     { label: "Blacklisted",     value: blacklist?.length ?? "—",                          color: "#f85149", bg: dark ? "rgba(248,81,73,0.12)"   : "#fef2f2", Icon: ShieldAlert },
     {
-      label: "Walk-ins",
-      value: rules === undefined ? "—" : rules?.walkInEnabled ? "On" : "Off",
-      color: rules?.walkInEnabled ? "#3fb950" : (dark ? "#484f58" : "#94a3b8"),
-      bg:    rules?.walkInEnabled ? (dark ? "rgba(63,185,80,0.12)" : "#f0fdf4") : (dark ? "#21262d" : "#f9fafb"),
+      label: "Walk-ins today",
+      value: visitors?.walkInsToday ?? "—",
+      color: "#3fb950",
+      bg:    dark ? "rgba(63,185,80,0.12)" : "#f0fdf4",
       Icon:  DoorOpen,
     },
   ];
@@ -113,19 +128,19 @@ export function DashboardPage() {
         /* KPI grid — fills full width */
         .dash-kpi-grid {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           gap: 14px;
           margin-bottom: 24px;
         }
-        @media (max-width: 1100px) { .dash-kpi-grid { grid-template-columns: repeat(4,1fr); } }
-        @media (max-width: 860px)  { .dash-kpi-grid { grid-template-columns: repeat(2,1fr); } }
-        @media (max-width: 480px)  { .dash-kpi-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 1100px) { .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 860px)  { .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
         .dash-kpi {
           background: ${t.card};
           border: 1px solid ${t.border};
           border-radius: 12px;
           padding: 18px 16px;
+          min-width: 0;
           cursor: pointer;
           transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
           display: flex; flex-direction: column; gap: 10px;
@@ -156,7 +171,22 @@ export function DashboardPage() {
           align-items: start;
         }
         @media (max-width: 900px) { .dash-bottom { grid-template-columns: 1fr; } }
-        @media (max-width: 600px) { .dash-bottom { grid-template-columns: 1fr; gap: 12px; } }
+        @media (max-width: 600px) {
+          .dash-bottom { grid-template-columns: 1fr; gap: 12px; }
+        }
+        @media (max-width: 480px) {
+          .dash-root { padding: 16px 12px 28px; }
+          .dash-hdr { margin-bottom: 20px; }
+          .dash-title { font-size: 1.35rem; }
+          .dash-invite { padding: 9px 14px; }
+          .dash-kpi-grid { gap: 10px; }
+          .dash-kpi { padding: 15px 12px; gap: 8px; }
+          .dash-kpi-val { font-size: 1.55rem; }
+          .dash-kpi-lbl { font-size: 0.66rem; letter-spacing: 0.04em; }
+          .dash-card { padding: 16px; }
+          .dash-row > div:nth-child(2) { min-width: 0; }
+          .dash-row-name, .dash-row-sub { overflow-wrap: anywhere; }
+        }
 
         .dash-card {
           background: ${t.card};
