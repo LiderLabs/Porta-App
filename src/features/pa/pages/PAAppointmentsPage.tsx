@@ -117,7 +117,7 @@ const rooms         = useQuery(api.rooms.listActive, myStaffRecord?.orgId ? { or
             {notifyHostId&&(
               <button onClick={()=>{const h=(assignedStaff??[]).find((s:any)=>s._id===notifyHostId);if(!h)return;setNotifyModal({template:"visitor_arrived",target:"host",title:`Notify ${h.name}`,data:{visitorName:selectedVisit.visitorName,visitorPhone:selectedVisit.visitorPhone,hostName:h.name,hostEmail:h.email,hostPhone:h.phone,scheduledDate:selectedVisit.scheduledDate,purpose:selectedVisit.purpose,orgName:orgName}});}}
                 style={{width:"100%",padding:"8px",borderRadius:8,border:"1px solid rgba(37,211,102,0.3)",background:"rgba(37,211,102,0.1)",color:"#25d366",fontWeight:600,fontSize:"0.82rem",cursor:"pointer",fontFamily:"inherit"}}>
-                💬 Notify {(assignedStaff??[]).find((s:any)=>s._id===notifyHostId)?.name??""} (WhatsApp / Email / In-app)
+                💬 Notify {(assignedStaff??[]).find((s:any)=>s._id===notifyHostId)?.name??""} (WhatsApp / Email / Both)
               </button>
             )}
           </div>

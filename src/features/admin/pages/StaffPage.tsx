@@ -451,7 +451,7 @@ export function StaffPage() {
                 <button className="sp-modal-close" onClick={()=>setWaInvite(null)}><X size={16}/></button>
               </div>
               <div className="sp-modal-body">
-                <div className="sp-modal-note">Enter the phone number to send the invite link via WhatsApp.</div>
+                <div className="sp-modal-note">The invitation is already sent by email. Open a blank WhatsApp chat if you want to contact this person separately.</div>
                 <div className="sp-field">
                   <label className="sp-label">Phone number</label>
                   <input className="sp-input" type="tel" placeholder="0244123456" value={waInvite.phone} onChange={e=>setWaInvite(w=>w?{...w,phone:e.target.value}:null)} />
@@ -463,10 +463,9 @@ export function StaffPage() {
                   let d=waInvite.phone.replace(/\D/g,"");
                   if(d.startsWith("0"))d="233"+d.slice(1);
                   if(d.length===9)d="233"+d;
-                  const msg=`Hello ${waInvite.name}, you have been invited to join Porta as ${waInvite.role}. Please check your email (${waInvite.email}) for your invitation link, then sign up at: https://porta-app-one.vercel.app/sign-up`;
-                  window.open(`https://wa.me/${d}?text=${encodeURIComponent(msg)}`,"_blank");
+                  window.open(`https://wa.me/${d}`,"_blank","noopener,noreferrer");
                   setWaInvite(null);
-                }}>Open WhatsApp</button>
+                }}>Open blank chat</button>
               </div>
             </div>
           </div>

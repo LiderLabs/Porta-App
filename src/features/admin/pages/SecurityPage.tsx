@@ -27,8 +27,8 @@ export function SecurityPage() {
     <div className="ad-page">
       <div className="ad-page-head">
         <div>
-          <h1 className="ad-title">Security</h1>
-          <p className="ad-sub">Manage visitor blacklist and access controls</p>
+          <h1 className="ad-title">Blacklist</h1>
+          <p className="ad-sub">Manage visitors who are blocked from checking in</p>
         </div>
         <button className="ad-primary-btn" onClick={()=>setShowModal(true)}>+ Add to blacklist</button>
       </div>

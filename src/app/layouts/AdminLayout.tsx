@@ -2,7 +2,7 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { useUser, useClerk } from "@clerk/clerk-react";
-import { LayoutDashboard, Users, Building2, CalendarCog, ClipboardList, ShieldAlert, DoorOpen, MessageSquare, History, ChevronLeft, ChevronRight, Menu } from "lucide-react";
+import { LayoutDashboard, Users, Building2, CalendarCog, ClipboardList, ShieldAlert, DoorOpen, MessageSquare, MessageCircle, History, ChevronLeft, ChevronRight, Menu } from "lucide-react";
 import { useState, useEffect, createContext, useContext } from "react";
 import { OrgBrand } from "../../features/shared/OrgBrand";
 
@@ -16,8 +16,9 @@ const NAV = [
   { to: "/admin/booking-rules", label: "Appointment rules",Icon: CalendarCog },
   { to: "/admin/checkin-form",  label: "Check-in form",    Icon: ClipboardList },
   { to: "/admin/rooms", label: "Rooms", Icon: DoorOpen },
-  { to: "/admin/security",      label: "Security",         Icon: ShieldAlert },
+  { to: "/admin/security",      label: "Blacklist",        Icon: ShieldAlert },
   { to: "/admin/activity",      label: "Activity log",     Icon: History },
+  { to: "/admin/whatsapp",      label: "WhatsApp setup",   Icon: MessageCircle },
   { to: "/admin/messages",      label: "Messages",         Icon: MessageSquare },
 ];
 
@@ -30,7 +31,7 @@ export function AdminLayout() {
   const [popOpen, setPopOpen] = useState(false);
   const orgSettings = useQuery(api.orgSettings.get);
   const myOrg = useQuery(api.orgSettings.getMyOrg);
-  const unreadCount = useQuery(api.directMessages.unreadCount, user?.id ? { clerkUserId: user.id } : "skip") ?? 0;
+  const unreadCount = useQuery(api.whatsapp.unreadCount, user?.id ? {} : "skip") ?? 0;
   const orgName = myOrg?.name || orgSettings?.branding?.appName || "Porta";
   const dark = true;
   const toggle = () => {};

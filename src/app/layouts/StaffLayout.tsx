@@ -16,7 +16,7 @@ export function AppLayout() {
   const convexUser = useQuery(api.users.getByClerkId, user?.id ? { clerkUserId: user.id } : "skip");
   const displayName = convexUser?.name ?? user?.fullName ?? user?.firstName ?? "";
   const avatarInitial = displayName?.[0]?.toUpperCase() ?? "?";
-  const unreadCount = useQuery(api.directMessages.unreadCount, user?.id ? { clerkUserId: user.id } : "skip") ?? 0;
+  const unreadCount = useQuery(api.whatsapp.unreadCount, user?.id ? {} : "skip") ?? 0;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [popOpen, setPopOpen] = useState(false);

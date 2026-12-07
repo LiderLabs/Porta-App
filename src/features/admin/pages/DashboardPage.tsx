@@ -90,7 +90,7 @@ export function DashboardPage() {
     { label: "Add departments",    done: (depts?.length ?? 0) > 0,           action: () => navigate("/admin/departments") },
     { label: "Invite staff",       done: (staff?.length ?? 0) > 0,           action: () => navigate("/admin/staff") },
     { label: "Set appointment rules",  done: !!rules,                             action: () => navigate("/admin/booking-rules") },
-    { label: "Configure security", done: blacklist !== undefined,             action: () => navigate("/admin/security") },
+    { label: "Configure blacklist", done: blacklist !== undefined,            action: () => navigate("/admin/security") },
   ];
 
   return (

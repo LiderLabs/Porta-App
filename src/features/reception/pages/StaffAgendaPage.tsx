@@ -362,7 +362,7 @@ export function StaffAgendaPage() {
       `}</style>
 
       <h1 className="sa-title">Book a visit</h1>
-      <p className="sa-sub">Find the host, check their day, choose a free time. The host is then messaged on WhatsApp. Tick "at reception now" for walk-ins.</p>
+      <p className="sa-sub">Find the host, check their day, choose a free time. Choose WhatsApp, email, or both to notify the host. Tick "at reception now" for walk-ins.</p>
 
       <div className="sa">
         {/* ── staff search ─────────────────────────────────────────────── */}
@@ -395,7 +395,7 @@ export function StaffAgendaPage() {
               {last && (
                 <div className="sa-ok">
                   <span>{last.visitor} is booked with {last.hostName} at {fmtTime(last.start)}.</span>
-                  <button className="sa-btn" style={{ marginLeft: "auto" }} onClick={() => setNotifyOpen(true)}>Message {last.hostName} on WhatsApp</button>
+                  <button className="sa-btn" style={{ marginLeft: "auto" }} onClick={() => setNotifyOpen(true)}>Notify {last.hostName}</button>
                   <Link className="sa-btn" to="/reception/appointments">View appointments</Link>
                 </div>
               )}
