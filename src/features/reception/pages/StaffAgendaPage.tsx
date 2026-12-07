@@ -290,7 +290,8 @@ export function StaffAgendaPage() {
       setLast({
         visitId: visitId as string, visitor: form.visitorName.trim(), start: proposedStart, hostName: host.name,
         data: {
-          visitorName: form.visitorName.trim(), hostName: host.name, hostPhone: host.phone ?? undefined,
+          visitorName: form.visitorName.trim(), hostName: host.name,
+          hostEmail: host.email ?? undefined, hostPhone: host.phone ?? undefined,
           scheduledDate: proposedStart, purpose: form.purpose || undefined, customMessage: message,
         },
       });

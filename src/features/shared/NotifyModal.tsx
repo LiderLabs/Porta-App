@@ -55,6 +55,7 @@ export interface NotifyData {
   visitorPhone?: string;
   visitorEmail?: string;
   hostName?: string;
+  hostEmail?: string;
   hostPhone?: string;
   hostClerkId?: string;
   scheduledDate?: number;
@@ -86,7 +87,7 @@ export function NotifyModal({ isOpen, onClose, template, data, target, title, on
   const savedPhone = target === "visitor" ? data.visitorPhone : data.hostPhone;
   // No saved number: let the receptionist type one so WhatsApp is never a dead end.
   const phone = savedPhone || manualPhone;
-  const email = target === "visitor" ? data.visitorEmail : undefined;
+  const email = target === "visitor" ? data.visitorEmail : data.hostEmail;
 
   const sendWhatsApp = () => {
     if (!phone) return;

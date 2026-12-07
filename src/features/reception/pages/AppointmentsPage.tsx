@@ -123,8 +123,8 @@ function EditModal({ visit, onClose }: { visit: any; onClose: () => void }) {
   );
 }
 
-function DetailModal({ visit, hostPhone, onClose, run, busy, onReschedule, onEdit, onDelete }: {
-  visit: any; hostPhone?: string; onClose: () => void; run: (a: string, v: any) => void; busy: boolean;
+function DetailModal({ visit, hostPhone, hostEmail, onClose, run, busy, onReschedule, onEdit, onDelete }: {
+  visit: any; hostPhone?: string; hostEmail?: string; onClose: () => void; run: (a: string, v: any) => void; busy: boolean;
   onReschedule: () => void; onEdit: () => void; onDelete: () => void;
 }) {
   const { user } = useUser();
@@ -177,7 +177,7 @@ function DetailModal({ visit, hostPhone, onClose, run, busy, onReschedule, onEdi
           {WA_TEMPLATES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
         <button className="rc-btn" style={{ background: "#25d366", borderColor: "#25d366", color: "#fff", fontWeight: 700 }} onClick={() => setWaOpen(true)}>
-          Message {visit.hostName ?? "host"} on WhatsApp
+          Notify {visit.hostName ?? "host"}
         </button>
       </div>
       {waOpen && (
@@ -189,7 +189,7 @@ function DetailModal({ visit, hostPhone, onClose, run, busy, onReschedule, onEdi
           target="host"
           title={`Message ${visit.hostName ?? "host"}`}
           data={{
-            visitorName: visit.visitorName, hostName: visit.hostName, hostPhone,
+            visitorName: visit.visitorName, hostName: visit.hostName, hostEmail, hostPhone,
             scheduledDate: visit.scheduledDate, purpose: visit.purpose,
             customMessage: `Hi ${visit.hostName ?? "there"}, `,
           }}
@@ -387,6 +387,7 @@ export function AppointmentsPage() {
         <DetailModal
           visit={selected}
           hostPhone={((staffList ?? []) as any[]).find((s) => s._id === selected.hostId)?.phone ?? undefined}
+          hostEmail={((staffList ?? []) as any[]).find((s) => s._id === selected.hostId)?.email ?? undefined}
           busy={busyId === selected._id}
           onClose={() => setSelectedId(null)}
           run={run}
