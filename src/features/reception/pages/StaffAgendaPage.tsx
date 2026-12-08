@@ -51,8 +51,7 @@ type Item = {
   label: string; sub?: string; status?: string;
 };
 
-/** The message the receptionist sends to the host. The numbered replies are easy to read
- *  by a person today and easy to parse if replies are handled automatically later. */
+/** The in-app message shown to the host when the receptionist schedules a visit. */
 function buildHostMessage(p: {
   host: string; visitor: string; company?: string; purpose?: string;
   start: number; end: number; hereNow: boolean;
@@ -362,7 +361,7 @@ export function StaffAgendaPage() {
       `}</style>
 
       <h1 className="sa-title">Book a visit</h1>
-      <p className="sa-sub">Find the host, check their day, choose a free time. Choose WhatsApp, email, or both to notify the host. Tick "at reception now" for walk-ins.</p>
+      <p className="sa-sub">Find the host, check their day, and choose a free time. The host can be notified by email or in-app message. Tick "at reception now" for walk-ins.</p>
 
       <div className="sa">
         {/* ── staff search ─────────────────────────────────────────────── */}
@@ -512,7 +511,7 @@ export function StaffAgendaPage() {
                   Visitor is at reception now (check them in)
                 </label>
                 <div className="sa-staff-meta" style={{ marginTop: 4 }}>
-                  {hereNow ? "They will be approved and checked in. The host is also emailed." : "Held as pending until the host confirms."}
+                  {hereNow ? "They will be approved and checked in. The host is emailed when they arrive." : "Held as pending until the host confirms."}
                 </div>
 
                 {hasConflict && (
@@ -526,7 +525,7 @@ export function StaffAgendaPage() {
 
                 <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 16 }}>
                   <button className="sa-submit" disabled={!canSubmit} onClick={handleSchedule}>
-                    {submitting ? "Scheduling..." : "Schedule and message host"}
+                    {submitting ? "Scheduling..." : "Schedule and notify host"}
                   </button>
                 </div>
               </div>

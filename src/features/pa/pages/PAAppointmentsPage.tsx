@@ -173,7 +173,7 @@ const rooms         = useQuery(api.rooms.listActive, myStaffRecord?.orgId ? { or
               </div>
               {v.status==="pending"&&(
                 <div style={{display:"flex",gap:8,flexShrink:0}} onClick={e=>e.stopPropagation()}>
-                  <button onClick={()=>{approveVisit({visitId:v._id});setNotifyModal({template:"approved",target:"visitor",title:"Notify visitor — Approved",data:{visitorName:v.visitorName,visitorPhone:v.visitorPhone,visitorEmail:v.visitorEmail,hostName:getStaffName(v.hostId),scheduledDate:v.scheduledDate,purpose:v.purpose,orgName:orgName}})}} style={{display:"flex",alignItems:"center",gap:5,padding:"7px 14px",borderRadius:8,border:"1px solid rgba(63,185,80,0.4)",background:"rgba(63,185,80,0.1)",color:"#3fb950",fontWeight:600,fontSize:"0.8rem",cursor:"pointer",fontFamily:"inherit"}}>
+                  <button onClick={()=>{void approveVisit({visitId:v._id})}} style={{display:"flex",alignItems:"center",gap:5,padding:"7px 14px",borderRadius:8,border:"1px solid rgba(63,185,80,0.4)",background:"rgba(63,185,80,0.1)",color:"#3fb950",fontWeight:600,fontSize:"0.8rem",cursor:"pointer",fontFamily:"inherit"}}>
                     <CheckCheck size={14}/> Approve
                   </button>
                   <button onClick={()=>{rejectVisit({visitId:v._id});setNotifyModal({template:"rejected",target:"visitor",title:"Notify visitor — Rejected",data:{visitorName:v.visitorName,visitorPhone:v.visitorPhone,visitorEmail:v.visitorEmail,hostName:getStaffName(v.hostId),scheduledDate:v.scheduledDate,purpose:v.purpose,orgName:orgName}})}} style={{display:"flex",alignItems:"center",gap:5,padding:"7px 14px",borderRadius:8,border:"1px solid rgba(248,81,73,0.4)",background:"rgba(248,81,73,0.1)",color:"#f85149",fontWeight:600,fontSize:"0.8rem",cursor:"pointer",fontFamily:"inherit"}}>
@@ -206,7 +206,7 @@ const rooms         = useQuery(api.rooms.listActive, myStaffRecord?.orgId ? { or
           </div>
           {selectedVisit.status==="pending"&&(
             <div className="pa-action-row">
-              <button className="pa-approve-btn" onClick={()=>{approveVisit({visitId:selectedVisit._id});setNotifyModal({template:"approved",target:"visitor",title:"Notify visitor — Approved",data:{visitorName:selectedVisit.visitorName,visitorPhone:selectedVisit.visitorPhone,visitorEmail:selectedVisit.visitorEmail,hostName:getStaffName(selectedVisit.hostId),scheduledDate:selectedVisit.scheduledDate,purpose:selectedVisit.purpose,orgName:orgName}});setSelectedVisit(null)}}>
+              <button className="pa-approve-btn" onClick={()=>{void approveVisit({visitId:selectedVisit._id});setSelectedVisit(null)}}>
                 <CheckCheck size={14}/> Approve
               </button>
               <button className="pa-reject-btn" onClick={()=>{rejectVisit({visitId:selectedVisit._id});setNotifyModal({template:"rejected",target:"visitor",title:"Notify visitor — Rejected",data:{visitorName:selectedVisit.visitorName,visitorPhone:selectedVisit.visitorPhone,visitorEmail:selectedVisit.visitorEmail,hostName:getStaffName(selectedVisit.hostId),scheduledDate:selectedVisit.scheduledDate,purpose:selectedVisit.purpose,orgName:orgName}});setSelectedVisit(null)}}>

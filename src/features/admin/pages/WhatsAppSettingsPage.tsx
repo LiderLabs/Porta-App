@@ -82,7 +82,7 @@ export function WhatsAppSettingsPage() {
     <main style={{ maxWidth: 820, padding: "28px 24px 48px", color: "var(--text,#e6edf3)", fontFamily: "inherit" }}>
       <h1 style={{ fontSize: 24, margin: "0 0 8px" }}>WhatsApp connection</h1>
       <p style={{ color: "var(--muted,#8b949e)", fontSize: 13, lineHeight: 1.6, margin: "0 0 22px" }}>
-        Connect this organization’s WhatsApp Business number. Booking notifications can then be sent by WhatsApp, email, or both. Incoming replies appear in the Messages inbox.
+        Connect this organization’s WhatsApp Business number. When a booker opts in on the public booking form, Porta sends the approved appointment template after approval. Their replies appear in the Messages inbox.
       </p>
 
       <section style={{ border: "1px solid var(--border)", borderRadius: 12, padding: 18, background: "var(--surface,#161b22)", marginBottom: 18 }}>
@@ -125,7 +125,7 @@ export function WhatsAppSettingsPage() {
           <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", padding: 12, borderRadius: 8, background: "var(--bg,#0d1117)", color: "var(--text,#e6edf3)", fontSize: 12, margin: "8px 0 0" }}>
             Hi {"{{1}}"}, {"{{2}}"} Visitor: {"{{3}}"} Organization: {"{{4}}"} Date/time: {"{{5}}"} Purpose: {"{{6}}"}.
           </pre>
-          The app fills the recipient, event, visitor, organization, date/time, and purpose fields. The approved WhatsApp wording is fixed; email wording remains editable.
+          Porta fills the recipient, event, visitor, organization, date/time, and purpose fields for opted-in public bookings after approval. The approved WhatsApp wording is fixed.
         </div>
         {error && <div role="alert" style={{ color: "#ff7b72", fontSize: 13 }}>{error}</div>}
         {notice && <div role="status" style={{ color: "#3fb950", fontSize: 13 }}>{notice}</div>}
